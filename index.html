@@ -1,656 +1,98 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Severance Pay Calculator</title>
-<meta name="description" content="Calculate employee severance packages, tenure multipliers, and separation pay.">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Severance package worksheet · Enjoy OnePage</title>
+<meta name="description" content="Use the terms of your offer. Enter fractional years only when the offer includes partial years.">
+<meta property="og:title" content="Severance package worksheet"><meta property="og:description" content="Use the terms of your offer. Enter fractional years only when the offer includes partial years.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://us-severance-pay-calc.enjoy-onepage.com/">
-<meta name="theme-color" content="#059669">
 <link rel="icon" href="/favicon.ico">
-<meta property="og:locale" content="en_US">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Severance Pay Calculator">
-<meta property="og:title" content="Severance Pay Calculator">
-<meta property="og:description" content="Calculate employee severance packages, tenure multipliers, and separation pay.">
 <meta property="og:url" content="https://us-severance-pay-calc.enjoy-onepage.com/">
 <meta property="og:image" content="https://us-severance-pay-calc.enjoy-onepage.com/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Severance Pay Calculator">
-<meta name="twitter:description" content="Calculate employee severance packages, tenure multipliers, and separation pay.">
-<meta name="twitter:image" content="https://us-severance-pay-calc.enjoy-onepage.com/og-image.png">
-<link rel="alternate" type="application/rss+xml" title="Severance Pay RSS" href="https://us-severance-pay-calc.enjoy-onepage.com/rss.xml">
-<link rel="sitemap" type="application/xml" href="https://us-severance-pay-calc.enjoy-onepage.com/sitemap.xml">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      "@id": "https://us-severance-pay-calc.enjoy-onepage.com/#webapp",
-      "name": "Severance Pay Calculator",
-      "url": "https://us-severance-pay-calc.enjoy-onepage.com/",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "All",
-      "inLanguage": "en",
-      "description": "Interactive severance pay calculator estimating total separation package value based on service tenure, PTO payouts, bonus prorations, and COBRA subsidies.",
-      "image": "https://us-severance-pay-calc.enjoy-onepage.com/og-image.png",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://us-severance-pay-calc.enjoy-onepage.com/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Is an employer legally required to pay severance pay in the United States?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Under the Fair Labor Standards Act (FLSA), severance pay is not legally required unless stipulated in an employment contract, collective bargaining agreement, or company policy."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the standard formula for severance pay packages?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Most US companies offer one to two weeks of regular base pay for each completed year of service, often subject to a minimum floor and maximum cap."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can an employee negotiate a larger severance package?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, employees can often negotiate additional weeks of pay, extended employer-subsidized COBRA health insurance, accelerated stock vesting, and outplacement career support."
-          }
-        }
-      ]
-    }
-  ]
-}
-</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2228289204702106" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Severance package worksheet", "url": "https://us-severance-pay-calc.enjoy-onepage.com/", "description": "Use the terms of your offer. Enter fractional years only when the offer includes partial years.", "operatingSystem": "Web", "applicationCategory": "UtilitiesApplication", "inLanguage": "en"}</script>
 <style>
-  :root {
-    --primary: #059669;
-    --primary-hover: #047857;
-    --border: #e2e8f0;
-    --bg: #f8fafc;
-    --surface: #ffffff;
-    --text-main: #0f172a;
-    --text-muted: #64748b;
-    --radius: 12px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text-main);
-    line-height: 1.5;
-    padding: 16px;
-  }
-  .app-container {
-    max-width: 1040px;
-    margin: 0 auto;
-  }
-  header {
-    text-align: center;
-    margin-bottom: 24px;
-  }
-  header h1 {
-    font-size: 1.85rem;
-    font-weight: 800;
-    color: var(--text-main);
-    margin-bottom: 8px;
-  }
-  header p {
-    color: var(--text-muted);
-    font-size: 0.95rem;
-  }
-  .grid-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    margin-bottom: 24px;
-  }
-  @media (max-width: 768px) {
-    .grid-layout { grid-template-columns: 1fr; }
-  }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 24px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-  }
-  .card-title {
-    font-size: 1.15rem;
-    font-weight: 700;
-    margin-bottom: 16px;
-    color: var(--text-main);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .form-group {
-    margin-bottom: 16px;
-  }
-  label {
-    display: block;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--text-main);
-    margin-bottom: 6px;
-  }
-  input[type="number"], select {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 0.95rem;
-    background: #fff;
-    color: var(--text-main);
-    outline: none;
-    transition: border-color 0.15s ease;
-  }
-  input[type="number"]:focus, select:focus {
-    border-color: var(--primary);
-  }
-  .row-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-  .summary-banner {
-    background: linear-gradient(135deg, #059669 0%, #047857 100%);
-    color: #ffffff;
-    border-radius: var(--radius);
-    padding: 20px;
-    text-align: center;
-    margin-bottom: 20px;
-  }
-  .summary-title {
-    font-size: 0.9rem;
-    font-weight: 600;
-    opacity: 0.9;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-  .summary-value {
-    font-size: 2.2rem;
-    font-weight: 800;
-    margin: 6px 0;
-  }
-  .summary-sub {
-    font-size: 0.85rem;
-    opacity: 0.85;
-  }
-  .dual-stat {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 20px;
-  }
-  .stat-card {
-    background: #f1f5f9;
-    padding: 14px;
-    border-radius: 8px;
-    text-align: center;
-  }
-  .stat-card .v {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--text-main);
-  }
-  .stat-card .l {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    margin-top: 4px;
-    font-weight: 500;
-  }
-  .breakdown-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.88rem;
-  }
-  .breakdown-table tr {
-    border-bottom: 1px solid #f1f5f9;
-  }
-  .breakdown-table tr:last-child {
-    border-bottom: none;
-  }
-  .breakdown-table td {
-    padding: 10px 0;
-  }
-  .breakdown-table td.k {
-    color: var(--text-muted);
-  }
-  .breakdown-table td.v {
-    text-align: right;
-    font-weight: 600;
-    color: var(--text-main);
-  }
-  .info-section {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 24px;
-    margin-bottom: 24px;
-  }
-  .info-section h2 {
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin-bottom: 16px;
-    color: var(--text-main);
-  }
-  .info-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-  }
-  @media (max-width: 640px) {
-    .info-grid { grid-template-columns: 1fr; }
-  }
-  .how-step {
-    padding: 16px;
-    background: #f8fafc;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-  }
-  .how-step .step-num {
-    display: inline-block;
-    width: 28px;
-    height: 28px;
-    line-height: 28px;
-    text-align: center;
-    background: var(--primary);
-    color: #fff;
-    border-radius: 50%;
-    font-size: 0.85rem;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-  .how-step h3 {
-    font-size: 0.95rem;
-    font-weight: 600;
-    margin-bottom: 6px;
-  }
-  .how-step p {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-  }
-  .faq-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .faq-item {
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 14px 16px;
-  }
-  .faq-item h3 {
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--text-main);
-    margin-bottom: 6px;
-  }
-  .faq-item p {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    line-height: 1.45;
-  }
-  footer {
-    text-align: center;
-    padding: 24px 0 12px;
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    border-top: 1px solid var(--border);
-  }
-  footer a {
-    color: var(--text-muted);
-    text-decoration: none;
-  }
-  footer a:hover {
-    color: var(--primary);
-    text-decoration: underline;
-  }
-  .toast {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    background: #0f172a;
-    color: #ffffff;
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    pointer-events: none;
-    z-index: 1000;
-  }
-  .toast.show { opacity: 1; }
+*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#182f32;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}main,header,footer{width:min(1100px,92%);margin:auto}header,footer,.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}header{padding:20px 0;border-bottom:1px solid #d4dfda}header a{font-weight:850;text-decoration:none;color:#104c42;font-size:20px;letter-spacing:-.5px}header small{font-weight:700;color:#46645b}
+h1{font-size:clamp(29px,4vw,44px);line-height:1.2;letter-spacing:-.04em;margin:26px 0 8px}h2{font-size:19px;margin:0}p{margin:8px 0 20px}a{color:#145c50;text-underline-offset:4px}
+#workspace{display:grid;grid-template-columns:1.18fr 1fr;align-items:start;gap:20px;margin:20px 0}
+.sheet,.summary,.explain{padding:clamp(17px,2.7vw,32px);border-radius:22px;min-width:0}.sheet,.explain{background:white;border:1px solid #d5e1db}
+#fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;margin:20px 0}
+label{display:flex;flex-direction:column;justify-content:space-between;font-size:14px;font-weight:700;color:#35524c;gap:6px}input{border:1px solid #b1c6be;color:#183830;background:#fcfdfb;border-radius:10px;width:100%;padding:13px 10px;font:inherit;font-size:17px;min-width:0}
+button{border:1px solid #b9d0c8;background:white;color:#0a5748;cursor:pointer;font:inherit;font-size:14px;font-weight:700;border-radius:12px;min-height:44px;padding:10px 14px}button:hover{background:#eaf7ef}button:disabled{opacity:.6;cursor:default}button:focus-visible,input:focus,a:focus-visible{outline:3px solid #e89924;outline-offset:3px}button.primary{background:#126151;color:white;border-color:transparent;width:100%;font-size:16px}button.primary:hover{background:#094237}
+.summary{background:#103e39;color:white}.summary h2{font-size:15px;color:#cce6db}#amount{display:block;font-size:clamp(25px,3vw,36px);font-weight:780;letter-spacing:-.03em;color:#c8f8d2;margin:14px 0;font-variant-numeric:tabular-nums}.summary hr{border:0;border-top:1px solid #42726c;margin:18px 0}.summary button{background:transparent;color:white;border-color:#7ca49e}.summary button:hover{background:#215b51}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}#status{font-size:14px;margin:12px 0 0;color:#e8faf0}
+#note{font-size:14px;color:#49645f;margin:12px 0 0}.explain{margin-top:20px}.explain p:last-child{margin-bottom:0}.adbox{margin:44px auto;max-width:100%;text-align:center;overflow:hidden}.adbox>small{display:block;color:#65766e;font-size:11px;margin-bottom:4px}.adbox:has(ins[data-ad-status="unfilled"]){display:none}footer{font-size:14px;padding:24px 0 40px;border-top:1px solid #d4dfda}
+@media(max-width:780px){#workspace{grid-template-columns:1fr}#fields{gap:14px 10px}}@media(max-width:380px){#fields{grid-template-columns:1fr}}
+@media print{.adbox,button,#next-step-tools,footer{display:none!important}.summary,.summary h2,#amount,#status{background:white;color:#12332b}#workspace{display:block}input{padding:4px}}
 </style>
-<script id="math-guard">
-// Global Math & DOM Output Guard: prevents NaN / Infinity leaks to UI
-(function() {
-  const origToLocaleString = Number.prototype.toLocaleString;
-  Number.prototype.toLocaleString = function(locales, options) {
-    if (!Number.isFinite(this.valueOf())) return '0';
-    return origToLocaleString.call(this, locales, options);
-  };
-  const origToFixed = Number.prototype.toFixed;
-  Number.prototype.toFixed = function(digits) {
-    if (!Number.isFinite(this.valueOf())) return '0';
-    return origToFixed.call(this, digits);
-  };
-})();
-</script>
-<style id="ad-cls-shield">
-  .ad-bottom { min-height: 280px !important; }
-  .ad-bottom ins { min-height: 280px !important; }
-</style>
-<style id="global-quality-shield">
-  html, body {
-    max-width: 100%;
-    overflow-x: hidden;
-    word-break: keep-all;
-    overflow-wrap: break-word;
-  }
-  .ad-bottom, .ad-bottom ins {
-    min-height: 280px !important;
-    background: transparent !important;
-  }
-  :focus-visible {
-    outline: 2px solid #2563eb !important;
-    outline-offset: 2px !important;
-  }
-</style>
-</head>
-<body>
-
-<div class="app-container">
-  <header>
-    <h1>Severance Pay Calculator</h1>
-    <p>Calculate total employee severance package value, tenure multipliers, and separation benefits</p>
-  </header>
-
-  <!-- ADSENSE START: top -->
-  <div class="manual-ad-box ad-top-banner" style="width: 100%; max-width: 960px; min-height: 100px; margin: 0 auto 20px; text-align: center; background: transparent;">
-    <ins class="adsbygoogle"
-         style="display:block; min-height: 100px;"
-         data-ad-client="ca-pub-2228289204702106"
-         data-ad-slot="3824727725"
-         data-ad-format="horizontal"
-         data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-  </div>
-  <!-- ADSENSE END: top -->
-
-  <div class="grid-layout">
-    <!-- Controls Column -->
-    <section class="card">
-      <h2 class="card-title">Salary & Service Terms</h2>
-
-      <div class="row-2">
-        <div class="form-group">
-          <label for="annualSalary">Annual Base Salary ($)</label>
-          <input type="number" id="annualSalary" value="95000" min="1000" step="1000" inputmode="numeric">
-        </div>
-        <div class="form-group">
-          <label for="yearsWorked">Years of Service</label>
-          <input type="number" id="yearsWorked" value="5.5" min="0.1" max="50" step="0.5" inputmode="numeric">
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="severanceTier">Company Severance Policy</label>
-        <select id="severanceTier">
-          <option value="standard" selected>Standard Corporate (2 Weeks per Year)</option>
-          <option value="entry">Entry / Retail (1 Week per Year)</option>
-          <option value="senior">Senior / Tech (3 Weeks per Year)</option>
-          <option value="executive">Executive (4 Weeks per Year)</option>
-          <option value="custom">Custom Weeks per Year</option>
-        </select>
-      </div>
-
-      <div class="row-2">
-        <div class="form-group">
-          <label for="weeksPerYear">Weeks Pay per Year</label>
-          <input type="number" id="weeksPerYear" value="2.0" min="0.5" max="12" step="0.5" inputmode="numeric">
-        </div>
-        <div class="form-group">
-          <label for="minimumFloor">Minimum Floor (Weeks)</label>
-          <input type="number" id="minimumFloor" value="4" min="0" max="52" step="1" inputmode="numeric">
-        </div>
-      </div>
-
-      <div class="row-2">
-        <div class="form-group">
-          <label for="unusedPtoHours">Unused Accrued PTO (Hours)</label>
-          <input type="number" id="unusedPtoHours" value="60" min="0" step="4" inputmode="numeric">
-        </div>
-        <div class="form-group">
-          <label for="proratedBonus">Prorated Bonus ($)</label>
-          <input type="number" id="proratedBonus" value="4500" min="0" step="500" inputmode="numeric">
-        </div>
-      </div>
-
-      <div class="row-2">
-        <div class="form-group">
-          <label for="cobraMonths">COBRA Subsidy (Months)</label>
-          <input type="number" id="cobraMonths" value="3" min="0" max="18" step="1" inputmode="numeric">
-        </div>
-        <div class="form-group">
-          <label for="cobraCostMonthly">Monthly COBRA Premium ($)</label>
-          <input type="number" id="cobraCostMonthly" value="650" min="0" step="50" inputmode="numeric">
-        </div>
-      </div>
-    </section>
-
-    <!-- Results Column -->
-    <section class="card">
-      <h2 class="card-title">Total Severance Package</h2>
-
-      <div class="summary-banner">
-        <div class="summary-title">Total Package Estimated Value</div>
-        <div class="summary-value" id="valTotalPackage">$29,319.23</div>
-        <div class="summary-sub" id="valEquivalentMonths">Equivalent to 3.7 Months of Full Base Pay</div>
-      </div>
-
-      <div class="dual-stat">
-        <div class="stat-card">
-          <div class="v" id="valTenurePay">$20,115.38</div>
-          <div class="l">Base Severance (11.0 Wks)</div>
-        </div>
-        <div class="stat-card">
-          <div class="v" id="valHealthValue">$1,950.00</div>
-          <div class="l">COBRA Healthcare Value</div>
-        </div>
-      </div>
-
-      <table class="breakdown-table">
-        <tbody>
-          <tr>
-            <td class="k">Weekly Base Rate ($95k / 52 wks):</td>
-            <td class="v" id="valWeeklyRate">$1,828.67 / wk</td>
-          </tr>
-          <tr>
-            <td class="k">Base Severance Pay (Tenure Formula):</td>
-            <td class="v" id="valTenureBase">$20,115.38</td>
-          </tr>
-          <tr>
-            <td class="k">Accrued Unused PTO Payout:</td>
-            <td class="v" id="valPtoPayout" style="color: #059669;">+$2,754.81</td>
-          </tr>
-          <tr>
-            <td class="k">Prorated Performance Bonus:</td>
-            <td class="v" id="valBonusPayout" style="color: #059669;">+$4,500.00</td>
-          </tr>
-          <tr>
-            <td class="k">Employer Paid Health Subsidy (COBRA):</td>
-            <td class="v" id="valCobraSubsidy" style="color: #059669;">+$1,950.00</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-  </div>
-  <!-- ADSENSE START: mid -->
-  <div class="manual-ad-box ad-mid-banner" style="width: 100%; max-width: 960px; min-height: 250px; margin: 20px auto; text-align: center; background: transparent;">
-    <ins class="adsbygoogle"
-         style="display:block; min-height: 250px;"
-         data-ad-client="ca-pub-2228289204702106"
-         data-ad-slot="1186914926"
-         data-ad-format="rectangle,horizontal"
-         data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-  </div>
-  <!-- ADSENSE END: mid -->
-
-  <section class="info-section">
-    <h2>How Severance Packages Are Structured</h2>
-    <div class="info-grid">
-      <div class="how-step">
-        <span class="step-num">1</span>
-        <h3>Tenure Multiplier</h3>
-        <p>Most employers scale payouts based on tenure, offering 1 to 3 weeks of regular wages per year worked.</p>
-      </div>
-      <div class="how-step">
-        <span class="step-num">2</span>
-        <h3>Accrued Benefits</h3>
-        <p>Separation agreements typically cash out all banked unused PTO time and prorate annual bonuses.</p>
-      </div>
-      <div class="how-step">
-        <span class="step-num">3</span>
-        <h3>Healthcare COBRA</h3>
-        <p>Employers often cover full health insurance premiums for 3 to 6 months to assist during transitions.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="info-section">
-    <h2>Frequently Asked Questions</h2>
-    <div class="faq-list">
-      <div class="faq-item"><h3>Is an employer legally required to pay severance pay in the United States?</h3><p>Under the Fair Labor Standards Act (FLSA), severance pay is not legally required unless stipulated in an employment contract, collective bargaining agreement, or company policy.</p></div>
-      <div class="faq-item"><h3>What is the standard formula for severance pay packages?</h3><p>Most US companies offer one to two weeks of regular base pay for each completed year of service, often subject to a minimum floor and maximum cap.</p></div>
-      <div class="faq-item"><h3>Can an employee negotiate a larger severance package?</h3><p>Yes, employees can often negotiate additional weeks of pay, extended employer-subsidized COBRA health insurance, accelerated stock vesting, and outplacement career support.</p></div>
-    </div>
-  </section>
-
-  <!-- ADSENSE START: bottom -->
-  <div class="manual-ad-box ad-bottom-banner" style="width: 100%; max-width: 960px; min-height: 280px; margin: 24px auto 16px; text-align: center; background: transparent;min-height:280px;">
-    <ins class="adsbygoogle"
-         style="display:block; min-height: 280px;"
-         data-ad-client="ca-pub-2228289204702106"
-         data-ad-slot="3416334507"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-  </div>
-  <!-- ADSENSE END: bottom -->
-
-  <div id="global-ux-toast" class="toast" role="status" aria-live="polite"></div>
-
-  <footer>
-    <p>&copy; 2026 Severance Pay Calculator. All rights reserved.</p>
-    <p style="margin-top: 8px;">
-      <a href="/privacy.html">Privacy Policy</a> &bull;
-      <a href="/terms.html">Terms of Service</a> &bull;
-      <a href="/disclaimer.html">Disclaimer</a>
-    </p>
-  </footer>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2228289204702106"></script>
+</head><body>
+<header><a href="https://enjoy-onepage.com/">Enjoy OnePage</a><small>MANUAL WORKSHEET</small></header>
+<main data-mode="direct-v1"><h1>Severance package worksheet</h1><p>Use the figures in your own statement or quote. Compare two scenarios without signing in.</p>
+<div id="workspace">
+<form class="sheet" autocomplete="off" novalidate>
+<div class="bar"><h2>Your numbers</h2><button type="button" id="example">Try example</button></div>
+<div id="fields"><label>Weekly pay (USD)<input aria-label="Weekly pay (USD)" type="number" min="0" max="999999999999" step="any" required inputmode="decimal" id="v0"></label>
+<label>Years of service<input aria-label="Years of service" type="number" min="0" max="1000000" step="any" required inputmode="decimal" id="v1"></label>
+<label>Weeks per year<input aria-label="Weeks per year" type="number" min="0" max="1000000" step="any" required inputmode="decimal" id="v2"></label>
+<label>Additional payout (USD)<input aria-label="Additional payout (USD)" type="number" min="0" max="999999999999" step="any" required inputmode="decimal" id="v3"></label>
+<label>Deductions (USD)<input aria-label="Deductions (USD)" type="number" min="0" max="999999999999" step="any" required inputmode="decimal" id="v4"></label></div>
+<button class="primary" type="submit">Calculate</button>
+<div class="actions"><button type="button" id="reset">Reset</button></div>
+<p id="note">Enter 0 for unused amounts. Sample values are fictional.</p></form>
+<section class="summary"><h2>Estimated net package</h2><output id="amount" aria-live="polite">—</output>
+<span id="other"></span><hr><div id="dif"></div>
+<div class="actions"><button id="compare" disabled>Set baseline</button><button id="copy" disabled>Copy</button><button id="csv" disabled>CSV</button><button id="print" disabled>Print</button></div>
+<p id="status" role="status">Enter your values or load an example.</p></section>
 </div>
-
-<!-- LOGIC START -->
+<section class="explain"><h2>How this works</h2><p>Use the terms of your offer. Enter fractional years only when the offer includes partial years.</p><p>Calculation · Weekly pay × Years of service × Weeks per year + Additional payout − Deductions</p></section>
+<div class="adbox"><small>Advertisement</small><ins class="adsbygoogle" data-ad-client="ca-pub-2228289204702106" data-ad-format="horizontal" data-ad-slot="3824727725" data-full-width-responsive="true" style="display:block; min-height: 100px;"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<section class="explain"><h2>Worked example</h2><p>Weekly pay (USD) 900, Years of service 4, Weeks per year 1.5, Additional payout (USD) 600, Deductions (USD) 300 → Estimated net package $5,700</p><p>An illustration, not a determination of eligibility or an official amount. Confirm the inputs with the issuer.</p></section>
+<div class="adbox"><small>Advertisement</small><ins class="adsbygoogle" data-ad-client="ca-pub-2228289204702106" data-ad-format="rectangle,horizontal" data-ad-slot="1186914926" data-full-width-responsive="true" style="display:block; min-height: 250px;"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<div id="next-step-tools" role="navigation" aria-label="Related tools" style="box-sizing:border-box;display:block;position:relative;clear:both;flex:0 0 auto;grid-column:1/-1;align-self:center;width:min(92%,780px);max-width:100%;margin:36px auto 26px;padding:18px;border:1px solid #d4e5e1;border-radius:18px;background:#eff7f4;color:#123d38;text-align:left;font:600 15px/1.5 system-ui,sans-serif;letter-spacing:normal"><strong style="display:block;font:700 16px/1.45 system-ui,sans-serif;color:#143f37;margin-bottom:10px">Related tools</strong><div style="display:flex;flex-wrap:wrap;gap:10px"><a href="https://us-ats-resume-builder.enjoy-onepage.com/" referrerpolicy="no-referrer" style="box-sizing:border-box;position:static;display:flex;flex:1 1 245px;align-items:center;justify-content:space-between;gap:10px;min-width:0;min-height:48px;background:#fff;padding:12px 14px;color:#0f5347;border-radius:12px;border:1px solid #c7ddd6;text-decoration:underline;text-underline-offset:4px;font:inherit;overflow-wrap:anywhere;white-space:normal">Draft a resume<span aria-hidden="true">→</span></a><a href="https://us-emergency-fund-calculator.enjoy-onepage.com/" referrerpolicy="no-referrer" style="box-sizing:border-box;position:static;display:flex;flex:1 1 245px;align-items:center;justify-content:space-between;gap:10px;min-width:0;min-height:48px;background:#fff;padding:12px 14px;color:#0f5347;border-radius:12px;border:1px solid #c7ddd6;text-decoration:underline;text-underline-offset:4px;font:inherit;overflow-wrap:anywhere;white-space:normal">Estimate a savings buffer<span aria-hidden="true">→</span></a></div></div>
+<div class="adbox"><small>Advertisement</small><ins class="adsbygoogle" data-ad-client="ca-pub-2228289204702106" data-ad-format="auto" data-ad-slot="3416334507" data-full-width-responsive="true" style="display:block; min-height: 280px;"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+</main><footer><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/disclaimer.html">Disclaimer</a></footer>
 <script>
-(function() {
-  const annualSalaryEl = document.getElementById('annualSalary');
-  const yearsWorkedEl = document.getElementById('yearsWorked');
-  const severanceTierEl = document.getElementById('severanceTier');
-  const weeksPerYearEl = document.getElementById('weeksPerYear');
-  const minimumFloorEl = document.getElementById('minimumFloor');
-  const unusedPtoHoursEl = document.getElementById('unusedPtoHours');
-  const proratedBonusEl = document.getElementById('proratedBonus');
-  const cobraMonthsEl = document.getElementById('cobraMonths');
-  const cobraCostMonthlyEl = document.getElementById('cobraCostMonthly');
-
-  const valTotalPackageEl = document.getElementById('valTotalPackage');
-  const valEquivalentMonthsEl = document.getElementById('valEquivalentMonths');
-  const valTenurePayEl = document.getElementById('valTenurePay');
-  const valHealthValueEl = document.getElementById('valHealthValue');
-  const valWeeklyRateEl = document.getElementById('valWeeklyRate');
-  const valTenureBaseEl = document.getElementById('valTenureBase');
-  const valPtoPayoutEl = document.getElementById('valPtoPayout');
-  const valBonusPayoutEl = document.getElementById('valBonusPayout');
-  const valCobraSubsidyEl = document.getElementById('valCobraSubsidy');
-
-  const tiers = {
-    standard: 2.0,
-    entry: 1.0,
-    senior: 3.0,
-    executive: 4.0
-  };
-
-  severanceTierEl.addEventListener('change', function() {
-    const t = tiers[severanceTierEl.value];
-    if (t !== undefined) {
-      weeksPerYearEl.value = t;
-    }
-    calculate();
-  });
-
-  function calculate() {
-    const salary = Math.max(0, Math.max(0, parseFloat(annualSalaryEl.value) || 0));
-    const years = Math.max(0, Math.max(0, parseFloat(yearsWorkedEl.value) || 0));
-    const weeksPerYr = Math.max(0, Math.max(0, parseFloat(weeksPerYearEl.value) || 0));
-    const floorWeeks = Math.max(0, Math.max(0, parseFloat(minimumFloorEl.value) || 0));
-    const ptoHours = Math.max(0, Math.max(0, parseFloat(unusedPtoHoursEl.value) || 0));
-    const bonus = Math.max(0, Math.max(0, parseFloat(proratedBonusEl.value) || 0));
-    const cobraMo = Math.max(0, Math.max(0, parseFloat(cobraMonthsEl.value) || 0));
-    const cobraMoCost = Math.max(0, Math.max(0, parseFloat(cobraCostMonthlyEl.value) || 0));
-
-    const weeklyWage = salary / 52;
-    const hourlyWage = salary / 2080;
-
-    let computedWeeks = years * weeksPerYr;
-    if (computedWeeks < floorWeeks) {
-      computedWeeks = floorWeeks;
-    }
-
-    const tenureBasePay = computedWeeks * weeklyWage;
-    const ptoCash = ptoHours * hourlyWage;
-    const cobraValue = cobraMo * cobraMoCost;
-    const totalPackage = tenureBasePay + ptoCash + bonus + cobraValue;
-
-    const monthlySalary = salary / 12;
-    const equivMonths = monthlySalary > 0 ? (totalPackage / monthlySalary) : 0;
-
-    valTotalPackageEl.textContent = '$' + totalPackage.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    valEquivalentMonthsEl.textContent = `Equivalent to ${equivMonths.toFixed(1)} Months of Base Pay`;
-
-    valTenurePayEl.textContent = '$' + tenureBasePay.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    valTenurePayEl.nextElementSibling.textContent = `Base Severance (${computedWeeks.toFixed(1)} Wks)`;
-
-    valHealthValueEl.textContent = '$' + cobraValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-    valWeeklyRateEl.textContent = `$${weeklyWage.toFixed(2)} / wk ($${hourlyWage.toFixed(2)}/hr)`;
-    valTenureBaseEl.textContent = '$' + tenureBasePay.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    valPtoPayoutEl.textContent = '+$' + ptoCash.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    valBonusPayoutEl.textContent = '+$' + bonus.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    valCobraSubsidyEl.textContent = '+$' + cobraValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  }
-
-  [annualSalaryEl, yearsWorkedEl, severanceTierEl, weeksPerYearEl, minimumFloorEl, unusedPtoHoursEl, proratedBonusEl, cobraMonthsEl, cobraCostMonthlyEl].forEach(el => {
-    el.addEventListener('input', calculate);
-  });
-
-  calculate();
+(()=>{
+'use strict';
+const $=s=>document.getElementById(s),en=true,form=document.querySelector('form'),fields=[...form.querySelectorAll('input')],demo=[900,4,1.5,600,300];
+const msg=(a,b)=>en?a:b,locale=en?'en-US':'ko-KR';
+const format=x=>new Intl.NumberFormat(locale,{"style": "currency", "currency": "USD"}).format(x)+"";
+const actions=['compare','copy','csv','print'];
+let anchor=null,rows=[],value=null,example=false;
+const max=Math.max,min=Math.min,cdiv=(x,y)=>y>0?x/y:NaN;
+const loan=(amount,rate,months)=>months<=0?NaN:max(0,amount)*(rate===0?months:-Math.expm1(-months*Math.log1p(rate/1200))/(rate/1200));
+function clearResults(note){
+ rows=[];value=null;$('amount').textContent='—';$('other').textContent='';$('dif').textContent='';$('status').textContent=note;
+ actions.forEach(id=>$(id).disabled=true);
+}
+function calc(submit){
+ const invalid=fields.find(f=>!f.validity.valid||!Number.isFinite(f.valueAsNumber));
+ if(invalid){
+  clearResults(msg('Complete each field within its range. Enter zero where applicable.','각 항목을 범위에 맞게 입력하세요. 해당 없는 항목은 0을 입력하세요.'));
+  if(submit)invalid.reportValidity();
+  return;
+ }
+ const [a,b,c,d,e,f,g]=fields.map(n=>n.valueAsNumber);
+ const total=a*b*c+d-e;
+ const second=a*b*c;
+ if(![total,second].every(n=>Number.isFinite(n)&&Math.abs(n)<1e13)){
+  clearResults(msg('Check the divisor and the size of the values.','나누는 값이 0인지, 금액이 너무 큰지 확인하세요.'));return
+ }
+ value=total;const other='Base payout';
+ $('amount').textContent=format(total);$('other').textContent=other+' · '+format(second);
+ $('dif').textContent=anchor===null?msg('Keep this result to compare another scenario.','이 결과를 기준으로 저장한 뒤 입력값을 바꿔 보세요.'):msg('Baseline ','기준 ')+format(anchor)+msg(' · Change ',' · 차이 ')+format(total-anchor);
+ $('status').textContent=example?msg('Illustration only. Replace the sample values.','가상 예시입니다. 실제 조건으로 바꿔 주세요.'):msg('Based on your entries.','직접 입력한 값으로 계산했습니다.');
+ rows=fields.map(n=>[n.parentElement.firstChild.textContent,n.value]);
+ rows.push(['Estimated net package',format(total)],[other,format(second)]);
+ if(anchor!==null)rows.push([msg('Baseline','비교 기준'),format(anchor)],[msg('Change','차이'),format(total-anchor)]);
+ actions.forEach(id=>$(id).disabled=false);
+}
+form.onsubmit=e=>{e.preventDefault();calc(true);if(value!==null&&innerWidth<=780)$('amount').scrollIntoView({block:'center'})};
+form.oninput=()=>{example=false;calc(false)};
+$('example').onclick=()=>{fields.forEach((f,i)=>f.value=demo[i]);example=true;anchor=null;calc(false)};
+$('reset').onclick=()=>{HTMLFormElement.prototype.reset.call(form);anchor=null;example=false;clearResults('Enter your values or load an example.');fields[0].focus()};
+$('compare').onclick=()=>{anchor=value;calc(false)};
+$('print').onclick=()=>window.print();
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(document.title+'\n'+rows.map(r=>r.join(' · ')).join('\n'));$('status').textContent=msg('Copied','복사했습니다.')}catch{$('status').textContent=msg('Copy unavailable. Use CSV.','복사가 제한되었습니다. CSV를 이용하세요.')}};
+$('csv').onclick=()=>{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(x=>'"'+x.replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));link.download='worksheet.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)};
 })();
-</script>
-<!-- LOGIC END -->
-
-</body>
-</html>
+</script></body></html>
